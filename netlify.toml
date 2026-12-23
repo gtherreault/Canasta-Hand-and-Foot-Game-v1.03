@@ -5,6 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
+  # firebase-applet-config.json holds the Firebase web config, which ships to every
+  # browser by design; access to data is controlled by firestore.rules. Secret scanning
+  # flags its API key and fails the build, so skip that file and the built output.
+  # Smart detection (matching strings that look like keys) is off for the whole project;
+  # values of environment variables marked as secret are still scanned for elsewhere.
   SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
   SECRETS_SCAN_OMIT_PATHS = "firebase-applet-config.json,dist/**"
 
