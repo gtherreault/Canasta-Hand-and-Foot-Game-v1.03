@@ -4,6 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Firebase web config: its apiKey is a public identifier that ships in the
+  # browser bundle, but secret scanning flags it and fails the build.
+  # Only this file is exempt; everything else is still scanned.
+  SECRETS_SCAN_OMIT_PATHS = "firebase-applet-config.json"
 
 [[redirects]]
   from = "/*"
